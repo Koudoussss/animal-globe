@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Le Globe des Animaux</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="globe"></div>
+  
+  <header>
+    <div id="titre">
+      <h1>Le Globe des Animaux</h1>
+      <p>Fais tourner le globe et clique sur une région pour rencontrer son animal.</p>
+    </div>
+  </header> 
+
+  <div id="loader">Chargement du globe…</div>
+
+  <aside id="panel" class="hidden" aria-live="polite">
+    <button id="close" aria-label="Fermer">×</button>
+    <div class="animal-layout">
+      <section class="animal-visual" aria-label="Photo et cri de l’animal">
+        <div class="image-frame">
+          <img id="animalImage" alt="" />
+          <div id="imageFallback" aria-hidden="true">🐾</div>
+        </div>
+        <div id="emoji" class="animal-emoji"></div>
+        <h2 id="animal"></h2>
+        <p id="latin"></p>
+        <button id="soundBtn" class="action">Écouter le cri</button>
+      </section>
+      <section class="animal-definition">
+        <p id="region" class="region-label"></p>
+        <h3>Définition</h3>
+        <p id="description"></p>
+        <button id="readBtn" class="action">Lire la définition</button>
+        <p id="message" role="status"></p>
+        <dl>
+          <dt>Habitat</dt><dd id="habitat"></dd>
+          <dt>Alimentation</dt><dd id="diet"></dd>
+          <dt>Statut (UICN)</dt><dd id="status"></dd>
+        </dl>
+        <div id="factBox"><strong>Le saviez-vous ?</strong><p id="fact"></p></div>
+      </section>
+    </div>
+  </aside>
+
+  <nav id="legend" aria-label="Liste des animaux"></nav>
+  <button id="randomBtn" type="button">Pays au hasard</button>
+  <script src="https://unpkg.com/globe.gl"></script>
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+  
+</body>
+<footer id="credits">
+  <span>Réalisé par</span>
+  <strong>Mohamed Ferjeni</strong>
+  <strong>Mohaned Meniaoui</strong>
+  <strong>Abedlkoudous Lachheb</strong>
+</footer>
+</html>
